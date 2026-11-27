@@ -16,8 +16,9 @@ const populationTrigger = document.getElementById("select-population-trigger");
 const populationOptionsContainer = document.getElementById("select-population-options");
 const populationContainer = document.getElementById("select-population-container");
 
-// URL de l'API REST Countries
-const URL = `https://restcountries.com/v3.1/all?fields=name,capital,region,subregion,population,flags,languages,currencies,cca2,maps`;
+// Données pays embarquées dans le projet (instantané des données REST Countries v3.1).
+// L'API publique v3.1 a été fermée par REST Countries : la v5 exige une clé et limite les requêtes.
+const URL = "./data/countries.json";
 
 // État global de l'application
 let countries = [];
@@ -47,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
 async function loadCountries() {
     try {
         const res = await fetch(URL);
-        if (!res.ok) throw new Error("Erreur réseau lors du chargement des pays.");
+        if (!res.ok) throw new Error(`Chargement des pays impossible (HTTP ${res.status}).`);
         const data = await res.json();
         
         // Tri initial par ordre alphabétique
@@ -62,7 +63,7 @@ async function loadCountries() {
         countriesContainer.innerHTML = `
             <div class="no-results">
                 <i class="fa-solid fa-triangle-exclamation" style="font-size: 2.5rem; color: #ef4444; margin-bottom: 10px;"></i>
-                <p>Impossible de récupérer les pays. Veuillez vérifier votre connexion internet et recharger la page.</p>
+                <p>Impossible de charger la liste des pays. Rechargez la page ; si le problème persiste, réessayez plus tard.</p>
             </div>`;
     } finally {
         // Enlève l'overlay de transition une fois le chargement terminé
